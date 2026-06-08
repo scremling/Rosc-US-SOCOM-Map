@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US SOCOM — VC Map 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1A1A2E;--blue:#1A3A6B;--blue-mid:#1E4D8C;--blue-pale:#EBF0FC;
+  --red:#7C1A2E;--red-lt:#FFF0F2;--red-mid:#A82339;
+  --green:#1A5C3A;--green-lt:#ECFDF5;--green-mid:#1E9E5A;
+  --amber:#5A3A10;--amber-lt:#FEF3C7;--amber-mid:#B87020;
+  --purple:#3D1A6B;--purple-lt:#F0EBF8;--purple-mid:#6B3AAA;
+  --jsoc:#1A1A1A;--jsoc-lt:#F0F0F0;
+  --gray:#4A5568;--gray-lt:#F7F8FA;--gray-border:#DDE3EC;
+  --text:#0F1D2E;--text-muted:#697585;
+  --font:'IBM Plex Sans',sans-serif;--mono:'IBM Plex Mono',monospace;
+  --socom:#1A2A1A;
+}
+body{font-family:var(--font);background:#EEEEF2;color:var(--text);font-size:13px;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:16px 14px}
+.masthead{background:var(--navy);color:#fff;padding:14px 18px;border-radius:8px;margin-bottom:14px;display:flex;align-items:flex-start;gap:14px;border-left:4px solid #8B4513}
+.masthead-badge{background:#8B4513;color:#fff;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.1em;padding:3px 8px;border-radius:3px;white-space:nowrap;margin-top:2px}
+.masthead-title{font-size:16px;font-weight:700;letter-spacing:.01em;margin-bottom:3px}
+.masthead-sub{font-size:10px;color:#93B8D9;line-height:1.5}
+.notice{background:#F8F4EE;border:1px solid #D4C4A8;border-left:3px solid #8B4513;border-radius:6px;padding:8px 12px;font-size:10px;color:#4A3010;line-height:1.5;margin-bottom:12px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;background:#E4E2EC;padding:4px;border-radius:8px}
+.tab{padding:6px 13px;border-radius:5px;border:none;font-size:11px;font-weight:500;cursor:pointer;background:transparent;color:#3A3A5A;transition:all .15s;font-family:var(--font)}
+.tab.active{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.tab.jsoc-tab{color:#5A1A1A}
+.tab.jsoc-tab.active{background:#1A1A1A;color:#fff}
+.view{display:none}.view.active{display:block}
+.on{cursor:pointer;border-radius:7px;border:1px solid var(--gray-border);background:#fff;transition:box-shadow .15s}
+.on:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.on-hdr{display:flex;align-items:center;gap:8px;padding:9px 12px}
+.on-bar{width:3px;border-radius:2px;align-self:stretch;min-height:16px;flex-shrink:0}
+.on-title{font-size:12px;font-weight:600;flex:1;color:var(--text)}
+.on-sub{font-size:10px;color:var(--text-muted);margin-top:1px}
+.on-badge{font-size:9px;padding:2px 8px;border-radius:3px;background:#8B4513;color:#fff;font-weight:600;white-space:nowrap;flex-shrink:0;font-family:var(--mono)}
+.on-chev{font-size:9px;color:#aaa;transition:transform .2s;flex-shrink:0}
+.on-body{display:none;padding:10px 12px 12px;border-top:1px solid #F0F3F8}
+.on-body.open{display:block}
+.on-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-top:6px}
+.on-cell{background:var(--gray-lt);border-radius:5px;padding:8px 10px}
+.on-lbl{font-size:9px;font-weight:700;color:var(--blue-mid);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;font-family:var(--mono)}
+.on-txt{font-size:11px;color:#444;line-height:1.6}
+.on-ws{border-left:3px solid var(--green-mid);background:var(--green-lt);border-radius:0 5px 5px 0;padding:8px 10px;margin-top:8px}
+.on-ws-lbl{font-size:9px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;font-family:var(--mono)}
+.on-ws-txt{font-size:11px;color:#1A4A2A;line-height:1.6}
+.vl{display:flex;justify-content:center;margin:4px 0}.vl div{width:1px;height:14px;background:#C8D0E0}
+.or{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.pill{display:flex;justify-content:center;margin:4px 0}.pill span{background:#E4E2EC;font-size:10px;color:var(--text-muted);padding:2px 12px;border-radius:100px;font-family:var(--mono);letter-spacing:.02em}
+.track-wrap{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-bottom:4px}
+.track{display:flex;flex-direction:column;min-width:175px;max-width:205px;flex:1}
+.track-hdr{border-radius:6px 6px 0 0;padding:5px 10px;text-align:center}
+.track-hdr span{font-size:9px;font-weight:700;color:#fff;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono)}
+/* tags */
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:3px;border:1px solid #C5D8EF;background:var(--blue-pale);color:var(--blue);margin:2px}
+.tag-r{display:inline-block;font-size:10px;padding:2px 8px;border-radius:3px;border:1px solid #F0B8C0;background:var(--red-lt);color:var(--red);margin:2px}
+.tag-g{display:inline-block;font-size:10px;padding:2px 8px;border-radius:3px;border:1px solid #A7F3D0;background:var(--green-lt);color:var(--green);margin:2px}
+/* cards */
+.card{margin-bottom:8px;border:1px solid var(--gray-border);border-radius:7px;overflow:hidden;background:#fff}
+.card-hdr{padding:9px 14px;background:var(--gray-lt)}
+.card-hdr.blue{background:var(--blue-pale);border-bottom:1px solid #C5D8EF}
+.card-hdr.green{background:var(--green-lt);border-bottom:1px solid #A7F3D0}
+.card-hdr.red{background:var(--red-lt);border-bottom:1px solid #F0B8C0}
+.card-hdr.dark{background:var(--navy);border-bottom:none}
+.card-title{font-size:12px;font-weight:700;color:var(--navy)}
+.card-title.white{color:#fff}
+.card-body{padding:10px 14px;font-size:11px;color:#444;line-height:1.7}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px}
+.name-card{background:var(--gray-lt);border-radius:5px;padding:8px 10px}
+.name-title{font-size:11px;font-weight:600;color:var(--navy)}
+.name-role{font-size:10px;color:var(--text-muted);margin-top:2px;line-height:1.4}
+.section-title{font-size:10px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--gray-border);font-family:var(--mono)}
+.ws-box{border-left:3px solid var(--green-mid);background:var(--green-lt);border-radius:0 5px 5px 0;padding:8px 10px}
+.ws-label{font-size:9px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;font-family:var(--mono)}
+.ws-text{font-size:11px;color:#1A4A2A;line-height:1.6}
+/* domain */
+.domain-filters,.prime-filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.dfilt,.pfilt{padding:4px 11px;border-radius:4px;border:1px solid var(--gray-border);font-size:11px;cursor:pointer;background:#fff;color:var(--gray);font-family:var(--font);transition:all .15s}
+.dfilt.active,.pfilt.active{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+.domain-item{margin-bottom:7px;border:1px solid var(--gray-border);border-radius:7px;overflow:hidden;background:#fff}
+.domain-header{padding:10px 13px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.domain-header:hover{background:#FAFBFC}
+.domain-bar{width:3px;border-radius:2px;align-self:stretch;min-height:16px;flex-shrink:0}
+.domain-title{font-size:12px;font-weight:600;flex:1}
+.domain-budget{font-size:10px;color:var(--text-muted);white-space:nowrap;font-family:var(--mono)}
+.domain-status{font-size:9px;padding:1px 7px;border-radius:3px;font-family:var(--mono);font-weight:600;white-space:nowrap}
+.status-hot{background:var(--red-lt);color:var(--red);border:1px solid #F0B8C0}
+.status-open{background:var(--green-lt);color:var(--green);border:1px solid #A7F3D0}
+.status-watch{background:var(--amber-lt);color:var(--amber);border:1px solid #FDE68A}
+.domain-chev{font-size:9px;color:#aaa;transition:transform .2s}
+.domain-body{padding:0 13px 12px;display:none}
+.domain-body.open{display:block}
+.domain-desc{font-size:11px;color:#555;line-height:1.6;margin-bottom:8px;padding-top:8px}
+.domain-section{background:var(--gray-lt);border-radius:5px;padding:8px 10px;margin-bottom:6px}
+.domain-slabel{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;font-family:var(--mono)}
+.domain-sbody{font-size:11px;color:#555;line-height:1.6}
+/* primes */
+.prime-card{margin-bottom:10px;border:1px solid var(--gray-border);border-radius:8px;overflow:hidden;background:#fff}
+.prime-header{padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.prime-header:hover{background:#FAFBFC}
+.prime-logo{width:38px;height:38px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700;color:#fff;flex-shrink:0;text-align:center;line-height:1.2}
+.prime-name{font-size:13px;font-weight:700;color:var(--navy)}
+.prime-ticker{font-size:10px;color:var(--text-muted);font-family:var(--mono);margin-top:1px}
+.prime-total{font-size:10px;font-weight:700;padding:3px 10px;border-radius:4px;white-space:nowrap;font-family:var(--mono)}
+.prime-chev{font-size:9px;color:#aaa;transition:transform .2s}
+.prime-body{display:none;border-top:1px solid #F0F3F8}
+.prime-body.open{display:block}
+.prime-summary{padding:12px 16px;background:var(--gray-lt);border-bottom:1px solid var(--gray-border);font-size:11px;color:#444;line-height:1.7}
+.prime-deals-wrap{padding:12px 16px}
+.prime-deals-title{font-size:9px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;font-family:var(--mono)}
+.deal-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid #F0F3F8}
+.deal-row:last-child{border-bottom:none}
+.deal-prog{font-size:11px;font-weight:600;color:var(--navy);min-width:155px;flex-shrink:0}
+.deal-domain{font-size:9px;padding:1px 6px;border-radius:3px;font-family:var(--mono);font-weight:600;white-space:nowrap;flex-shrink:0;margin-top:1px}
+.deal-value{font-size:10px;font-weight:700;color:var(--blue);font-family:var(--mono);white-space:nowrap;flex-shrink:0;min-width:70px;text-align:right}
+.deal-desc{font-size:10px;color:var(--text-muted);line-height:1.5;flex:1}
+.prime-vc-box{margin:0 16px 14px;border-left:3px solid var(--amber-mid);background:var(--amber-lt);border-radius:0 5px 5px 0;padding:8px 10px}
+.prime-vc-label{font-size:9px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;font-family:var(--mono)}
+.prime-vc-text{font-size:11px;color:#5A3A0A;line-height:1.6}
+/* peo */
+.peo-card{margin-bottom:8px;border:1px solid var(--gray-border);border-radius:7px;overflow:hidden;background:#fff}
+.peo-header{padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.peo-header:hover{background:#FAFBFC}
+.peo-open{font-size:9px;padding:2px 8px;border-radius:3px;font-family:var(--mono);font-weight:600;white-space:nowrap}
+.open-high{background:var(--green-lt);color:var(--green);border:1px solid #A7F3D0}
+.open-medium{background:var(--amber-lt);color:var(--amber);border:1px solid #FDE68A}
+.open-low{background:var(--red-lt);color:var(--red);border:1px solid #F0B8C0}
+.peo-title{font-size:12px;font-weight:700;flex:1;color:var(--navy)}
+.peo-budget{font-size:10px;color:var(--text-muted);font-family:var(--mono);white-space:nowrap}
+.peo-chev{font-size:9px;color:#aaa;transition:transform .2s}
+.peo-body{display:none;padding:0 14px 14px;border-top:1px solid #F0F3F8}
+.peo-body.open{display:block}
+/* jsoc tab */
+.jsoc-warning{background:#1A1A1A;border-radius:7px;padding:12px 16px;margin-bottom:14px;font-size:11px;color:#D0D0D0;line-height:1.6;border-left:4px solid #8B0000}
+.jsoc-unit{margin-bottom:8px;border:1px solid #3A1A1A;border-radius:7px;overflow:hidden;background:#fff}
+.jsoc-header{padding:10px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;background:#1A1A2E}
+.jsoc-title{font-size:12px;font-weight:700;flex:1;color:#D0D0FF}
+.jsoc-class{font-size:9px;padding:2px 7px;border-radius:3px;font-family:var(--mono);font-weight:600;white-space:nowrap}
+.class-ts{background:#3A0000;color:#FF6666;border:1px solid #660000}
+.class-s{background:#3A1A00;color:#FFAA66;border:1px solid #663300}
+.class-u{background:#1A3A1A;color:#66FF66;border:1px solid #336633}
+.jsoc-chev{font-size:9px;color:#666;transition:transform .2s}
+.jsoc-body{display:none;padding:12px 14px;border-top:1px solid #3A1A1A}
+.jsoc-body.open{display:block}
+/* route table */
+.route-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+.route-table th{background:var(--navy);color:#fff;padding:6px 10px;text-align:left;font-weight:600;font-size:10px;font-family:var(--mono);letter-spacing:.03em}
+.route-table td{padding:6px 10px;border-bottom:1px solid var(--gray-border);vertical-align:top;line-height:1.5}
+.route-table tr:last-child td{border-bottom:none}
+.route-table tr:nth-child(even) td{background:var(--gray-lt)}
+/* alerts */
+.alert-blue{background:var(--blue-pale);border:1px solid #C5D8EF;border-radius:7px;padding:10px 14px;margin-bottom:12px;font-size:11px;color:#1A2E6B;line-height:1.6}
+.alert-amber{background:var(--amber-lt);border:1px solid #FDE68A;border-radius:7px;padding:10px 14px;margin-bottom:12px;font-size:11px;color:var(--amber);line-height:1.6}
+.alert-green{background:var(--green-lt);border:1px solid #A7F3D0;border-radius:7px;padding:10px 14px;margin-bottom:12px;font-size:11px;color:var(--green);line-height:1.6}
+.alert-dark{background:#1A1A2E;border:1px solid #3A3A5A;border-radius:7px;padding:10px 14px;margin-bottom:12px;font-size:11px;color:#D0D0FF;line-height:1.6}
+.engage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
+.gloss-section{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--gray-border);font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const META={title:"US Special Operations Command (SOCOM) — VC Landscape Map",date:"June 2026",label:"For internal Rosc use",verified:"Personnel verified June 2026 — verify before outreach. SOCOM acquisition moves faster than any other command.",notice:"SOCOM is simultaneously a Geographic Combatant Command (GCC) peer, an acquisition authority ($3.5B MFP-11 budget), and a force provider to theater Special Operations Commands (TSOCs). Unlike other services, SOCOM can acquire its own equipment independent of the service acquisition systems — PEO-SOF and the SOFWERX innovation pipeline bypass Army, Navy, and Air Force PEOs entirely."};
+
+const KEY_NAMES=[
+  {name:"GEN Bryan Fenton",role:"CDRUSSOCOM — Commander, US Special Operations Command · MacDill AFB FL · four-star"},
+  {name:"PEO-SOF Warrior",role:"Program Executive Office — SOF Warrior · Ft. Bragg NC · individual operator equipment, weapons, night vision, communications"},
+  {name:"PEO-SOF C4",role:"Program Executive Office — SOF C4 · C2 systems, networks, ISR, cyber for all SOF units"},
+  {name:"PEO-SOF AT",role:"Program Executive Office — SOF Aviation & Technology · all SOCOM aircraft, UAS, rotary wing"},
+  {name:"PEO-SOF MSS",role:"Program Executive Office — Maritime & Undersea Systems · SEAL delivery vehicles, combat dive, maritime operations"},
+  {name:"SOFWERX",role:"SOCOM innovation accelerator · Tampa FL · OTA authority · most VC-friendly SOF organization · equivalent of NavalX + xTechSearch · sofwerx.org"},
+  {name:"JIDA",role:"Joint Improvised-Threat Defeat Agency · rapid acquisition for counter-IED and counter-UAS · can field equipment in weeks · jida.mil"},
+  {name:"AFSOC",role:"Air Force Special Operations Command · Hurlburt Field FL · all SOCOM fixed-wing aircraft (AC-130, MC-130, CV-22)"},
+  {name:"MARSOC",role:"Marine Raiders · Camp Lejeune NC · Marine component to SOCOM · ~3,000 personnel"},
+  {name:"JSOC",role:"Joint Special Operations Command · Ft. Bragg NC · classified · commands tier-1 units (CAG, DEVGRU) · not an acquisition authority but drives classified requirements"},
+  {name:"USASOC",role:"US Army Special Operations Command · Ft. Bragg NC · Green Berets, SWCS · Rangers + 160th SOAR are JSOC-commanded · PSYOP/CA are USACAPOC/FORSCOM task-organized to SOCOM"},
+  {name:"NAVSPECWARCOM",role:"Naval Special Warfare Command · Coronado CA · Navy SEALs (SEAL Teams 1-10, DEVGRU classified), SWCC"}
+];
+
+const PRIMES=[
+  {id:"l3harris_sof",color:"#204E3A",abbr:"LHX",ticker:"LHX · NYSE",name:"L3Harris Technologies",totalVal:"$2B+ (SOCOM)",
+   summary:"Most important prime in SOF communications and ISR. Builds the AN/PRC-163 multiband tactical radio (the Squad Radio that every SF team carries), the GATR inflatable satellite terminal, and key ISR payloads for SOF UAS. Deep relationships across USASOC, AFSOC, and NAVSPECWAR.",
+   vcAngle:"L3Harris is the communications incumbent across SOF. VC startups compete in the software-defined radio layer, waveform development, and mesh networking above L3Harris hardware. Also: L3Harris is a credible acquirer in the $200M-$800M range for SOF-focused comms and ISR companies.",
+   deals:[
+     {prog:"AN/PRC-163 Squad Radio",domain:"Comms",color:"#1A3A6B",val:"$500M+ program",desc:"Multiband tactical radio for Army SOF. Replaced legacy Falcon III. L3Harris prime."},
+     {prog:"AN/PRC-158 MUOS radio",domain:"Comms",color:"#1A3A6B",val:"fleet-wide",desc:"MUOS-capable satellite radio for SOF strategic comms. L3Harris prime."},
+     {prog:"SOF ISR payloads",domain:"ISR / UAS",color:"#2D3A8A",val:"multiple programs",desc:"Electro-optical/IR sensor payloads for SOF UAS (MQ-9, ScanEagle, RQ-7). Multiple classified programs."},
+     {prog:"GATR inflatable SATCOM",domain:"Comms",color:"#1A3A6B",val:"SOF standard",desc:"Inflatable satellite terminal — deployable SOF comms. L3Harris/GATR Technologies."},
+   ]},
+  {id:"boeing_sof",color:"#004C97",abbr:"BA",ticker:"BA · NYSE",name:"Boeing Defense",totalVal:"$3B+ (SOCOM)",
+   summary:"Owns SOCOM rotary wing through the MH-47G Chinook (160th SOAR) and H-47 Chinook sustainment. Also builds the CV-22 Osprey tiltrotor (AFSOC) in partnership with Bell. SOCOM is Boeing's most loyal customer base — the 160th SOAR flies nothing but Boeing rotary platforms.",
+   vcAngle:"Boeing SOF is almost entirely legacy aviation sustainment — low commercial disruption potential. The one opening: PHM (Prognostics Health Management) software for the MH-47G and MH-60M, which fly higher-intensity missions than conventional Army aviation and have higher maintenance burdens.",
+   deals:[
+     {prog:"MH-47G Chinook (160th SOAR)",domain:"Aviation",color:"#5A3A10",val:"$1B+ sustainment",desc:"Boeing sustains all 61 MH-47G Chinooks for 160th SOAR — the primary heavy assault platform for tier-1 SOF."},
+     {prog:"CV-22 Osprey (AFSOC, w/ Bell)",domain:"Aviation",color:"#5A3A10",val:"$500M+ fleet",desc:"Tiltrotor for AFSOC long-range SOF infiltration. Boeing/Bell co-produce. 52 aircraft."},
+     {prog:"MH-47G Block II upgrade",domain:"Aviation",color:"#5A3A10",val:"$500M+ program",desc:"Cockpit, sensor, and survivability upgrades for the MH-47G. Boeing prime."},
+   ]},
+  {id:"sikorsky_sof",color:"#0D2D6B",abbr:"SIK/LMT",ticker:"LMT · NYSE",name:"Sikorsky / Lockheed (MH-60M)",totalVal:"$2B+ (SOCOM)",
+   summary:"Sikorsky (Lockheed subsidiary) builds the MH-60M Black Hawk for 160th SOAR — the direct-action helicopter for JSOC tier-1 raids. The MH-60M is the most capable rotary platform in the US military, with classified avionics and mission systems not found on the conventional UH-60.",
+   vcAngle:"Lockheed/Sikorsky SOF is primarily classified mission systems software — almost entirely inaccessible to commercial companies without TS/SCI. The one civilian opening: advanced flight simulation and synthetic training for MH-60M crews, which train more intensively than any other aviation unit in the DoD.",
+   deals:[
+     {prog:"MH-60M Black Hawk (160th SOAR)",domain:"Aviation",color:"#5A3A10",val:"$1.5B+ program",desc:"Most capable rotary wing aircraft in US military. 72 aircraft for 160th SOAR. Classified mission systems."},
+     {prog:"MH-60M AISA upgrade",domain:"Aviation / EW",color:"#2D3A8A",val:"classified",desc:"Advanced Integrated Survivability Avionics — classified EW suite for JSOC operations."},
+     {prog:"FLRAA competition relevance",domain:"Aviation",color:"#5A3A10",val:"Future FVL for SOF",desc:"SOF version of future vertical lift will derive from FLRAA (Bell V-280 won). Sikorsky lost but will compete for the SOF-specific variant."},
+   ]},
+  {id:"anduril_sof",color:"#1A1A2E",abbr:"ANDR",ticker:"Private",name:"Anduril Industries",totalVal:"$1B+ (SOCOM, growing fast)",
+   summary:"The most important VC-backed company in SOCOM procurement. Won multiple SOF CUAS contracts (Anvil, Sentry). Ghost-X UAS evaluated for SOF reconnaissance. Lattice OS has JSOC pilot programs. Palmer Luckey has explicitly targeted SOCOM as Anduril's primary customer base — his first significant government contract was a SOFWERX engagement.",
+   vcAngle:"Anduril is the definitive VC signal for SOCOM deals. Their SOFWERX-to-OTA-to-production playbook is the template every defense-tech startup should follow. For Rosc: companies complementing Anduril's CUAS and autonomy hardware with ISR sensors, AI targeting, or secure comms are more attractive than direct competitors.",
+   deals:[
+     {prog:"CUAS (SOF installations/deployed)",domain:"CUAS",color:"#7C1A2E",val:"$500M+ OTA",desc:"Sentry towers and Anvil interceptors for SOF forward operating bases and deployed operations. Scaled from Army LIDS contract."},
+     {prog:"Ghost-X UAS (SOF eval)",domain:"UAS / ISR",color:"#2D3A8A",val:"evaluation ongoing",desc:"Long-endurance autonomous UAS evaluated for SOF reconnaissance. Silent, low-signature design suited for denied environment ops."},
+     {prog:"Lattice OS (JSOC pilots)",domain:"Autonomous C2",color:"#1A3A6B",val:"classified pilots",desc:"Autonomous C2 software. JSOC pilot programs — details classified. Competing with Palantir for SOF AI C2."},
+     {prog:"SOCOM OTA relationships",domain:"Multiple",color:"#1A3A6B",val:"ongoing",desc:"Multiple active OTA relationships across PEO-SOF offices. First government contract was a SOFWERX engagement."},
+   ]},
+  {id:"leidos_sof",color:"#1A3A5C",abbr:"LDOS",ticker:"LDO · NYSE",name:"Leidos / Dynetics",totalVal:"$2B+ (SOCOM)",
+   summary:"Leidos acquired Dynetics (Huntsville AL) — a critical SOCOM engineering services provider. Leidos also provides SOF intelligence analysis, logistics AI, and systems integration. Dynetics has deep relationships with USASOC and AFSOC on advanced technology programs including hypersonic-adjacent research.",
+   vcAngle:"Leidos/Dynetics occupies the systems integration and analytics layer in SOCOM. VC startups compete by delivering specific capability gaps faster than Leidos can integrate them. Leidos is a credible acquirer for SOF analytics and engineering companies in the $300M-$1B range.",
+   deals:[
+     {prog:"SOF ISR analytics",domain:"ISR / Intel",color:"#2D3A8A",val:"classified",desc:"Intelligence analysis support across JSOC and theater SOC commands. Leidos has deep cleared workforce relationships."},
+     {prog:"Dynetics SOCOM R&D",domain:"Advanced Tech",color:"#1A3A6B",val:"multiple programs",desc:"Dynetics (Leidos subsidiary) provides advanced technology R&D support to USASOC and AFSOC on classified programs."},
+     {prog:"SOF logistics AI",domain:"Sustainment",color:"#1A5C3A",val:"ongoing",desc:"Predictive maintenance and logistics analytics for SOF equipment — high-tempo operations create acute sustainment problems."},
+   ]},
+  {id:"palantir_sof",color:"#2D1B69",abbr:"PLTR",ticker:"PLTR · NYSE",name:"Palantir Technologies",totalVal:"$500M+ (SOCOM)",
+   summary:"Palantir's original government customer was JSOC. PALANTIR was literally built on a JSOC contract — the name comes from Tolkien (a seeing stone), chosen because the first use case was helping SOF analysts see patterns in disparate intelligence datasets. Deep JSOC and USASOC relationships for targeting and intelligence analysis.",
+   vcAngle:"Palantir is the SOF intelligence incumbent. Their moat is the cleared workforce and 15+ years of JSOC relationships. VC startups that can outperform Palantir on specific SOF mission tasks — computer vision for pattern-of-life analysis, real-time targeting, autonomous ISR cueing — have a genuine path. Palantir can't do everything.",
+   deals:[
+     {prog:"JSOC targeting analytics (original)",domain:"Intel / Targeting",color:"#2D3A8A",val:"$500M+ lifecycle",desc:"Palantir's original government contract. Targeting intelligence analysis for JSOC operations. 15+ year relationship."},
+     {prog:"USASOC intelligence platform",domain:"Intel / C2",color:"#1A3A6B",val:"ongoing",desc:"Army Special Forces intelligence analysis and targeting support. Pattern-of-life analytics."},
+     {prog:"Maven Smart System (SOF expansion)",domain:"AI / ISR",color:"#2D3A8A",val:"expanding",desc:"AI-assisted ISR and targeting analysis. SOCOM expansion from Army Maven contract."},
+   ]},
+  {id:"textron_sof",color:"#8B4513",abbr:"TXT",ticker:"TXT · NYSE",name:"Textron Systems (SOF)",totalVal:"$1B+ (SOCOM)",
+   summary:"Textron provides SOCOM with Armed Overwatch (OA-1K Skyraider II) — the light attack aircraft for AFSOC that replaces the OV-10 concept for close air support to SOF in permissive environments. Also builds the RQ-7 Shadow UAV used by Ranger Regiment and Special Forces.",
+   vcAngle:"Textron is the light attack and tactical UAV incumbent for SOCOM. The commercial opportunity is in the sensor and mission systems software on top of the OA-1K and RQ-7 hardware — specifically AI-assisted targeting and real-time ISR analysis for low-signature operations.",
+   deals:[
+     {prog:"OA-1K Skyraider II (Armed Overwatch)",domain:"Aviation / CAS",color:"#5A3A10",val:"$3B+ IDIQ",desc:"AFSOC light attack/ISR aircraft for close air support to SOF in permissive environments. Textron prime. 75 aircraft planned."},
+     {prog:"RQ-7B Shadow UAV",domain:"UAS / ISR",color:"#2D3A8A",val:"SOF fleet",desc:"Tactical UAS for Ranger Regiment and Special Forces reconnaissance. Textron prime."},
+   ]},
+];
+
+const DOMAINS=[
+  {id:"c2isr",color:"#2D3A8A",status:"hot",title:"C2, ISR & Targeting Intelligence",budget:"~$1.2B",
+   desc:"SOF's primary capability requirement. Pattern-of-life analysis, real-time targeting, multi-source intelligence fusion. Every tier-1 operation requires a complex targeting package built from SIGINT, HUMINT, GEOINT, and FININT. AI-assisted targeting is transforming this workflow.",
+   spend:"SOF targeting analytics (Palantir, multiple) · SOF ISR UAS payloads (L3Harris) · DCGS-SOF (intelligence system) · Reconnaissance/Surveillance/Targeting (RST) systems · SOFWERX AI/ML programs",
+   winners:"Palantir · L3Harris · Leidos/Dynetics · Booz Allen Hamilton · SAIC",
+   ws:"Real-time multi-source intelligence fusion — SOF operators need a targeting package in hours, not days. AI that fuses SIGINT, pattern-of-life, geospatial AI, and financial intelligence faster than current Palantir workflows is a $500M+ SOF opportunity. Also: edge AI on small UAS — processing ISR data on the aircraft itself rather than downlinking to analysts."},
+  {id:"cuas_sof",color:"#7C1A2E",status:"hot",title:"Counter-UAS (SOF-specific)",budget:"~$500M",
+   desc:"SOF faces the drone threat in forward operating bases and during operations. Commercial quadcopters modified for attack were used against SOF in Iraq/Syria 2017-2022. The SOF CUAS requirement is different from conventional Army CUAS — needs to be man-portable, low-signature, and work in denied environments without RF emissions that reveal position.",
+   spend:"LIDS / SOF-CUAS (Anduril) · JIDA counter-UAS rapid acquisition · MFCR (Multi-Function Counter-Rifle) · Man-portable EW systems · SOFWERX CUAS programs",
+   winners:"Anduril · D-Fend Solutions · Dedrone · JIDA rapid acquisition vendors · SRC Inc",
+   ws:"Man-portable silent CUAS — current SOF CUAS (Anduril LIDS) requires infrastructure. A truly man-portable counter-UAS that doesn't emit RF, weighs under 15 lbs, and works in GPS-denied environments is the defining SOF CUAS gap. Also: drone swarm defense for SOF teams — 2-4 operators defending against 20+ simultaneous drones has no solution."},
+  {id:"uas_sof",color:"#2D3A8A",status:"hot",title:"Autonomous / Unmanned Systems (SOF)",budget:"~$800M",
+   desc:"SOF wants persistent surveillance drones, autonomous resupply, and autonomous wingmen for raids. The requirement differs from conventional: silent, low-signature, GPS-independent, operable by a 4-person team without a dedicated operator. Current small UAS (RQ-11, PUMA) are hand-launched but require dedicated operators.",
+   spend:"SUAS programs (multiple) · Ghost-X SOF eval (Anduril) · MUMT (Manned-Unmanned Teaming for SOF) · Autonomous Resupply Vehicle (ARV) · SOFWERX autonomy programs",
+   winners:"Anduril · AeroVironment · Joby (logistics) · Shield AI · Textron (RQ-7B)",
+   ws:"One-man UAS — a UAS that a single operator can deploy, fly, and exploit data from simultaneously. No commercial product exists. Also: autonomous resupply for isolated SOF teams — GPS-denied autonomous package delivery to a 4-person team in denied territory. The logistics tail is the #1 SOF operational constraint."},
+  {id:"comms_sof",color:"#1A3A6B",status:"hot",title:"Secure Comms & Networking (SOF)",budget:"~$600M",
+   desc:"SOF operates in denied, degraded, and intermittent (D3I) communication environments. The tactical radio is the most critical piece of individual SOF kit. SOCOM is pushing toward software-defined radio (SDR) and mesh networking that can route through any available channel.",
+   spend:"AN/PRC-163 Squad Radio (L3Harris) · AN/PRC-158 MUOS (L3Harris) · SOF SATCOM terminals · PACE planning (Primary/Alternate/Contingency/Emergency) systems · SOFWERX comms programs",
+   winners:"L3Harris · Viasat · Persistent Systems · Silvus Technologies · Thales Group",
+   ws:"Mesh networking for small teams in D3I environments — Persistent Systems and Silvus are the benchmarks (both VC-backed). A startup that can route SOF comms through any available channel (SATCOM, HF, VHF, LOS, UHF) autonomously without operator configuration has a $300M+ SOF opportunity."},
+  {id:"cyber_sof",color:"#2D3A8A",status:"hot",title:"Cyber & Electronic Warfare (SOF)",budget:"~$500M",
+   desc:"USSOCOM has its own cyber mission force (SOCOM Cyber) distinct from CYBERCOM. SOF cyber operations support direct action, intelligence gathering, and unconventional warfare. Electronic warfare for SOF is different — needs to be man-portable and low-profile, not vehicle-mounted.",
+   spend:"SOF Cyber tools (classified) · USASOC EW systems · AFSOC EW (EC-130 Compass Call successor) · Man-portable EW · JTAC systems",
+   winners:"L3Harris · BAE Systems · Mercury Systems · SY Coleman · Leidos",
+   ws:"Man-portable EW kit at team level — current EW systems are vehicle-mounted or aircraft-based. A SOF team needs portable SIGINT/geolocation and jamming capability under 20 lbs total. Also: AI-assisted signals exploitation — processing SIGINT intercepts faster than human analysts for time-sensitive targeting."},
+  {id:"maritime_sof",color:"#1A2E5A",status:"open",title:"Maritime SOF (SEAL/SWCC)",budget:"~$400M",
+   desc:"NSW (Naval Special Warfare) operates SEAL Delivery Vehicles (SDVs), combat swimmer equipment, and maritime surface vessels (NSW RIBs, MK V Special Operations Craft). SWCC (Special Warfare Combatant-Craft Crewmen) operate the surface craft. Growing unmanned maritime systems interest.",
+   spend:"SEAL Delivery Vehicle (SDV) Mk 8 Mod 1 · Dry Combat Submersible (DCS, Lockheed) · Combat Rubber Raiding Craft · MK V SOC craft · Unmanned Maritime Systems for NSW",
+   winners:"Lockheed Martin (DCS) · STIDD Systems · Oceaneering · L3Harris · Metal Shark",
+   ws:"Unmanned maritime infiltration — delivering a SOF team to a target using an autonomous surface or subsurface vessel that returns to the parent submarine independently. No commercial product exists. Also: underwater navigation in GPS-denied environments — acoustic SLAM (simultaneous localization and mapping) for combat divers."},
+  {id:"power_sof",color:"#1A5C3A",status:"open",title:"Power, Energy & Sustainment (SOF)",budget:"~$300M",
+   desc:"SOF's #1 logistics constraint after communications is power. A 4-person team on a 5-day mission carries 30-40 lbs of batteries. Every watt-hour of improvement in energy density directly converts to reduced load or extended mission. Silent power generation is a critical SOF requirement.",
+   spend:"Soldier power programs (SOCOM) · Silent generator development · Advanced battery programs · SOF logistics AI · Additive manufacturing for spare parts at deployed locations",
+   winners:"Ultralife · EnerTeck · DRS Technologies · Bren-Tronics · General Atomics (silent power)",
+   ws:"High-energy-density silent power — fuel cell or advanced battery systems that provide 10x the energy density of current lithium-ion at comparable weight. This is the single most consistently cited SOF logistics gap across all components. Also: additive manufacturing for forward-deployed Class IX (spare parts) — SOF operates far from depots."},
+  {id:"soldier_sof",color:"#1A5C3A",status:"open",title:"Soldier Systems & Survivability",budget:"~$600M",
+   desc:"Night vision, body armor, exoskeletons, medical systems, wearable sensors. SOF soldier systems lead the conventional Army by 5-10 years. SOCOM's PEO-SOF Warrior buys everything the individual operator carries or wears.",
+   spend:"Enhanced Night Vision Goggle (ENVG-III/4) · SOF-specific body armor · Soldier wearable sensors (HR, fatigue, thermal) · SOF medical systems (TCCC kits, MARCH) · Exoskeleton research",
+   winners:"L3Harris (ENVG) · Revision Military · Gentex Corporation · FirstSpear · GPS Source",
+   ws:"Operator performance monitoring — real-time wearable sensor that detects cognitive fatigue, hypoxia, and injury severity in combat without requiring operator attention. DARPA and SOCOM have funded multiple failed attempts. Also: silent signature reduction — IR signature management for operators moving through thermal-camera-equipped adversary areas."},
+  {id:"psyop_ca",color:"#8B4513",status:"watch",title:"PSYOP, Civil Affairs & Unconventional Warfare",budget:"~$200M",
+   desc:"Psychological Operations (PSYOP) and Civil Affairs (CA) are unique SOCOM capabilities. PSYOP conducts influence operations; CA engages civil authorities. Both are increasingly relevant in the information domain. Growing interest in AI-generated content and synthetic media for information operations — a legally and ethically complex area.",
+   spend:"MISO (Military Information Support Operations) systems · CA command systems · Social media monitoring / OSINT tools · Influence campaign assessment tools",
+   winners:"Classified vendors · Palantir (analytics) · Various OSINT companies",
+   ws:"OSINT collection and analysis automation — SOF intelligence analysts manually processing social media, dark web, and open source data at a volume that requires AI assistance. Tools that automate OSINT collection, translation, and analysis for SOF planning are actively sought — with significant legal constraints on domestic information operations."},
+];
+
+const PEOS=[
+  {id:"warrior",name:"PEO-SOF Warrior",budget:"~$800M",open:"high",
+   lead:"Ft. Bragg NC (now Ft. Bragg NC)",
+   desc:"Individual operator equipment: weapons, night vision, body armor, radios, power systems, medical equipment. The most commercially accessible SOCOM PEO. Buys everything an operator carries. Rapid fielding authority — can field new equipment in months, not years.",
+   ws:"Night vision software (AI-assisted image enhancement for ENVG), power systems (energy density breakthrough for operator batteries), and operator health monitoring wearables are the three highest-commercial-potential categories.",
+   entry:"SOFWERX Warrior program · PEO-SOF Warrior Industry Day · SBIR (socom.mil/SBIR) · JIDA for urgent needs"},
+  {id:"c4",name:"PEO-SOF C4",budget:"~$600M",open:"high",
+   lead:"MacDill AFB FL",
+   desc:"All SOF C2, communications, and ISR systems: tactical radios, satellite terminals, SOF-specific ISR platforms, targeting systems, and network infrastructure. PEO C4 is the primary SOF acquisition office for software-centric companies.",
+   ws:"Mesh networking for denied environments, AI-assisted targeting software, and SOF-specific ISR data fusion are the three highest-value commercial opportunities. PEO C4 has active SOFWERX and OTA engagement programs.",
+   entry:"SOFWERX C4 program · PEO-SOF C4 Industry Day · SBIR · OTA via SOCOM contracting · JIDA for counter-UAS"},
+  {id:"at",name:"PEO-SOF Aviation & Technology",budget:"~$800M",open:"medium",
+   lead:"Redstone Arsenal AL",
+   desc:"All SOCOM aviation: MH-60M (Sikorsky), MH-47G (Boeing), CV-22 (Bell/Boeing), AC-130 (L3Harris/Boeing), MC-130J (L3Harris/Lockheed), OA-1K Skyraider II (Textron). Aviation PEOs are dominated by large primes but avionics/sensor software has commercial openings.",
+   ws:"SOF aviation maintenance AI (high-tempo operations make PHM critical), synthetic training for MH-60M/MH-47G crews, and mission systems software for OA-1K Armed Overwatch are the commercial openings.",
+   entry:"PEO-SOF AT Industry Day · NAVAIR for MH-60M · SOFWERX aviation program · SBIR"},
+  {id:"mss",name:"PEO-SOF Maritime & Undersea Systems",budget:"~$300M",open:"low",
+   lead:"Coronado CA",
+   desc:"SEAL Delivery Vehicles (SDVs), Dry Combat Submersibles, combat swimmer equipment, maritime surface craft (NSW RIBs, MK V). Highly classified, small commercial aperture. Growing unmanned maritime systems interest driven by AUKUS and Pacific pivot.",
+   ws:"Underwater navigation in GPS-denied environments (acoustic SLAM for combat divers), unmanned maritime infiltration vehicles, and underwater comms (blue-green laser, acoustic) are emerging commercial opportunities with very high classification barriers.",
+   entry:"PEO-SOF MSS SBIR · NAVSEA undersea programs · ONR for research-stage underwater tech · SOFWERX maritime"},
+  {id:"sofwerx",name:"SOFWERX — SOCOM Innovation Accelerator",budget:"OTA authority",open:"high",
+   lead:"Tampa FL · Co-located with USSOCOM HQ at MacDill AFB",
+   desc:"The most VC-friendly SOCOM organization and the universal first call for commercial companies. OTA authority. Quarterly Pitch Days. Technology expositions. Direct connections to all PEO-SOF offices. Has funded Anduril, multiple AI/ML companies, and hundreds of emerging tech startups.",
+   ws:"SOFWERX is the xTechSearch + NavalX equivalent for SOCOM. Every company without existing SOF relationships should engage SOFWERX before any PEO. They run events in: autonomy, AI/ML, counter-UAS, communications, power, soldier systems, and cyber.",
+   entry:"sofwerx.org · quarterly events · SOFWERX Challenge competitions · direct OTA authority · POC: info@sofwerx.org"},
+  {id:"jida",name:"JIDA — Joint Improvised-Threat Defeat Agency",budget:"~$500M rapid acquisition",open:"high",
+   lead:"Falls Church VA · reports to SECDEF",
+   desc:"Rapid acquisition authority for counter-IED and counter-UAS. Can award contracts and field equipment in weeks. No FAR required. Funded by SECDEF supplemental rather than PPBE cycle — fastest money in DOD. Originally created for IED defeat in Iraq/Afghanistan; now focused on counter-UAS.",
+   ws:"JIDA is the fastest path to government revenue for counter-UAS companies. Their urgency-driven acquisition bypasses all bureaucracy. Any counter-UAS startup should engage JIDA before any service PEO.",
+   entry:"jida.mil · JIDA industry outreach · Counter-UAS Executive Steering Committee · direct phone: 571-372-0711"},
+];
+
+const SOF_COMPONENTS=[
+  {id:"jsoc",name:"JSOC — Joint Special Operations Command",color:"#1A1A1A",tier:"CLASSIFIED",
+   desc:"Commands the most capable SOF units in the US military. Reports directly to CDRUSSOCOM. Not a standalone acquisition authority — requirements flow through SOCOM PEOs and classified program offices.",
+   units:[
+     {name:"1st SFOD-Delta (CAG / The Unit)",cls:"TS",desc:"Army's primary direct action and counterterrorism unit. Also known as Combat Applications Group. ~1,000 personnel. Fort Bragg NC. Tier 1. Primary customers for SOCOM's most advanced technology."},
+     {name:"DEVGRU (SEAL Team Six)",cls:"TS",desc:"Naval Special Warfare Development Group. Navy's tier-1 counterterrorism unit. ~1,800 personnel. Dam Neck VA. Primary maritime CT unit. Joint operations with CAG."},
+     {name:"24th Special Tactics Squadron",cls:"S",desc:"AFSOC unit that enables JSOC direct action — CCT, SOWT, SERE specialists who accompany CAG/DEVGRU on operations."},
+     {name:"ISA — Intelligence Support Activity",cls:"TS",desc:"Army classified intelligence unit providing HUMINT, SIGINT, and targeting support to JSOC. Also known as 'The Activity' or 'Grey Fox'. Primary intelligence arm for tier-1 operations."},
+     {name:"Ranger Regiment (75th)",cls:"U",desc:"75th Ranger Regiment — 3 battalions, ~3,500 Rangers. Fort Bragg and Fort Lewis. Tier 2. Primary large-force direct action for JSOC. Major SOF technology consumer — buy at scale."},
+     {name:"160th SOAR (Night Stalkers)",cls:"S",desc:"Special Operations Aviation Regiment — helicopter support for all JSOC operations. MH-60M Black Hawk, MH-47G Chinook. Fort Bragg. Death waits in the dark."},
+     {name:"CJSOTF / Theater SOC Staffs",cls:"U",desc:"Combined Joint Special Operations Task Force staffs that run classified programs in theater. Technology requirements bubble up from CJSOTF commanders to SOCOM PEOs."},
+   ]},
+  {id:"usasoc",name:"USASOC — US Army Special Operations Command",color:"#1A3A6B",tier:"UNCLASSIFIED",
+   desc:"Army component to SOCOM. Commands all Army SOF except Ranger Regiment (which is JSOC). The largest SOF component — ~30,000 personnel.",
+   units:[
+     {name:"Army Special Forces (Green Berets)",cls:"U",desc:"12 Special Forces Groups (1st, 3rd, 5th, 7th, 10th, 19th, 20th + Reserve). 12-man ODA teams trained for unconventional warfare, FID, DA. Primary customer for SOF equipment at scale."},
+     {name:"1st Special Forces Operational Detachment-Delta → JSOC",cls:"TS",desc:"CAG is USASOC-organized but JSOC-commanded. See JSOC tab."},
+     {name:"160th SOAR → JSOC",cls:"S",desc:"Night Stalkers are USASOC-organized but primarily JSOC-tasked. See JSOC tab."},
+     {name:"USAJFKSWCS (Schoolhouse)",cls:"U",desc:"JFK Special Warfare Center and School. Fort Bragg. Trains all Army SOF. SWCS runs the Q-Course (SF qualification). Growing interest in simulation/training technology."},
+     {name:"PSYOP — 8th PSYOP Group / 4th POG (USACAPOC, SOCOM-supported)",cls:"U",desc:"Psychological Operations forces (Military Information Support Operations — MISO). Like Civil Affairs, PSYOP units belong to USACAPOC under FORSCOM/USARC, not SOCOM. They are task-organized to SOCOM for specific operations. 8th PSYOP Group (active) and 4th POG (Reserve) are the primary PSYOP formations. Growing information domain focus and OSINT/content analysis technology requirements."},
+     {name:"Civil Affairs (USACAPOC-assigned, SOCOM-supported)",cls:"U",desc:"Civil Affairs units support USASOC missions but belong to USACAPOC (US Army Civil Affairs and Psychological Operations Command), which reports to FORSCOM/USARC — not SOCOM. CA forces are task-organized to SOCOM for specific operations but are not organic to USASOC. 95th CA Brigade (active, Ft. Bragg) supports SF; Reserve CA units support theater."},
+   ]},
+  {id:"navspecwar",name:"NAVSPECWARCOM — Naval Special Warfare Command",color:"#1A2E5A",tier:"UNCLASSIFIED",
+   desc:"Navy component to SOCOM. Commands all Navy SEALs and SWCC. ~10,000 personnel. Coronado CA.",
+   units:[
+     {name:"SEAL Teams 1, 3, 5, 7 (West Coast)",cls:"U",desc:"Coronado CA. West Coast SEAL teams for INDOPACOM AOR. Primary Pacific maritime CT and direct action."},
+     {name:"SEAL Teams 2, 4, 6, 8, 10 (East Coast)",cls:"U",desc:"Virginia Beach VA. East Coast SEAL teams for EUCOM/CENTCOM AOR. Team 6 (DEVGRU) is JSOC-commanded."},
+     {name:"DEVGRU (SEAL Team Six) → JSOC",cls:"TS",desc:"Naval Special Warfare Development Group. Tier-1 CT unit. See JSOC tab."},
+     {name:"SWCC — Special Warfare Combatant-Craft Crewmen",cls:"U",desc:"Operate NSW surface craft (NSW RIBs, MK V SOC). Coronado CA. Primary maritime infiltration/exfiltration support for SEALs."},
+     {name:"Naval Special Warfare Center",cls:"U",desc:"BUD/S and SQT training. Coronado CA. Growing simulation and training technology requirements."},
+   ]},
+  {id:"afsoc",name:"AFSOC — Air Force Special Operations Command",color:"#1A3A6B",tier:"UNCLASSIFIED",
+   desc:"Air Force component to SOCOM. All SOCOM fixed-wing aircraft and AFSOC-specific personnel (Combat Controllers, Pararescue, SOWT). Hurlburt Field FL. ~15,000 personnel.",
+   units:[
+     {name:"AC-130J Ghostrider (gunship)",cls:"S",desc:"Primary close air support for SOF. 30mm, 105mm, precision-guided munitions. Boeing/L3Harris. AFSOC's most lethal platform. Growing interest in autonomous targeting software."},
+     {name:"MC-130J Commando II (infil/exfil)",cls:"U",desc:"Long-range SOF infiltration/exfiltration and aerial refueling. Lockheed/L3Harris. Operates with 160th SOAR for joint infil packages."},
+     {name:"CV-22B Osprey (tiltrotor)",cls:"U",desc:"Tiltrotor for long-range SOF infiltration. Bell/Boeing. 52 aircraft. Replacing MH-53 Pave Low legacy."},
+     {name:"OA-1K Skyraider II (Armed Overwatch)",cls:"U",desc:"New light attack/ISR aircraft replacing A-29 Super Tucano concept. Textron prime. 75 aircraft planned. $3B+ IDIQ. Provides persistent light attack CAS to SOF in permissive environments."},
+     {name:"MQ-9 Reaper (SOF ISR/strike)",cls:"S",desc:"AFSOC operates dedicated MQ-9 Reaper UAS squadrons in support of JSOC. Persistent surveillance and strike for SOF operations. Growing AI-assisted targeting software requirements."},
+     {name:"23rd Special Tactics Group (CCT/PR)",cls:"U",desc:"Combat Controllers, Pararescue, SERE specialists. Hurlburt Field. Accompanies direct action raids. Technical expertise makes them early adopters for new technology."},
+   ]},
+  {id:"marsoc",name:"MARSOC — Marine Raiders",color:"#5A1A1A",tier:"UNCLASSIFIED",
+   desc:"Marine component to SOCOM. Marine Special Operations Command. ~3,000 personnel. Camp Lejeune NC. Smallest SOF component. Marine Raiders conduct direct action, special reconnaissance, and FID.",
+   units:[
+     {name:"Marine Special Operations Regiment (MSOR)",cls:"U",desc:"3 Marine Special Operations Battalions (1st, 2nd, 3rd MSOB). Marine Raider Teams (MRT) — 14-person teams. Direct action and special reconnaissance in support of SOCOM."},
+     {name:"Marine Special Operations School (MSOS)",cls:"U",desc:"Trains Marine Raiders. ITC (Individual Training Course). Growing simulation and training requirements."},
+     {name:"Marine Special Operations Support Group",cls:"U",desc:"Intelligence, communications, and logistics support to MARSOC operations. Requirements bubble up through MCSC and SOCOM PEOs."},
+   ]},
+  {id:"tsocs",name:"Theater Special Operations Commands (TSOCs)",color:"#3A3A6B",tier:"UNCLASSIFIED",
+   desc:"Six TSOCs coordinate SOF operations within each Geographic Combatant Command. Not acquisition authorities but drive theater-specific requirements to SOCOM PEOs.",
+   units:[
+     {name:"SOCEUR — SOCOM Europe",cls:"U",desc:"Stuttgart, Germany. Supports EUCOM. Ukraine conflict making SOCEUR the most operationally relevant TSOC for technology requirements right now."},
+     {name:"SOCPAC — SOCOM Pacific",cls:"U",desc:"Camp H.M. Smith HI. Supports INDOPACOM. Fastest growing TSOC — China threat driving requirements for maritime SOF, A2/AD environment operations."},
+     {name:"SOCCENT — SOCOM Central",cls:"U",desc:"MacDill AFB FL. Supports CENTCOM. Most operationally experienced TSOC — post-Iraq/Afghanistan lessons driving counter-UAS and C2 requirements."},
+     {name:"SOCNORTH / SOCSOUTH / SOCAFRICA",cls:"U",desc:"Lower operational tempo TSOCs. SOCAFRICA growing due to Sahel operations and competition with Russian/Chinese influence."},
+   ]},
+];
+
+const ROUTES=[
+  {what:"Counter-UAS (man-portable, low-signature)",org:"JIDA / PEO-SOF C4",entry:"JIDA direct outreach · SOFWERX CUAS program · PEO-SOF C4 OTA"},
+  {what:"AI-assisted targeting / ISR fusion",org:"PEO-SOF C4 / JSOC",entry:"SOFWERX AI/ML program · Palantir teaming · SBIR (socom.mil) · JIDA"},
+  {what:"Mesh networking for denied environments",org:"PEO-SOF C4 / PEO-SOF Warrior",entry:"SOFWERX comms · PEO-SOF C4 Industry Day · SBIR"},
+  {what:"Autonomous UAS for small teams",org:"PEO-SOF C4 / SOFWERX",entry:"SOFWERX autonomy · Ghost-X eval pathway · SBIR · OTA via SOCOM"},
+  {what:"Operator power / energy systems",org:"PEO-SOF Warrior",entry:"SOFWERX power program · PEO-SOF Warrior Industry Day · SBIR"},
+  {what:"Operator performance monitoring (wearables)",org:"PEO-SOF Warrior",entry:"SOFWERX soldier systems · PEO-SOF Warrior · SBIR"},
+  {what:"Aviation maintenance AI / PHM",org:"PEO-SOF AT",entry:"SOFWERX aviation · PEO-SOF AT · NAVAIR SBIR"},
+  {what:"OSINT collection and analysis automation",org:"PEO-SOF C4 / USASOC G2",entry:"SOFWERX intel/OSINT · SBIR · USASOC intelligence contracts"},
+  {what:"Synthetic training for SOF crews",org:"PEO-SOF AT / SWCS",entry:"SOFWERX training · PEO-SOF AT · USAJFKSWCS"},
+  {what:"Underwater navigation / acoustic SLAM",org:"PEO-SOF MSS / ONR",entry:"SOFWERX maritime · ONR undersea · PEO-SOF MSS SBIR"},
+  {what:"Man-portable EW for SOF teams",org:"PEO-SOF C4 / AFSOC",entry:"SOFWERX EW · PEO-SOF C4 · SBIR"},
+  {what:"Additive manufacturing at deployed locations",org:"PEO-SOF Warrior",entry:"SOFWERX sustainment · PEO-SOF Warrior · SBIR"},
+];
+</script>
+
+<script>
+var domainFilter='all',domainOpen={c2isr:true,cuas_sof:true},primeOpen={},peoOpen={},componentOpen={},jsocOpen={};
+function tog(el){var b=el.querySelector('.on-body'),c=el.querySelector('.on-chev');if(!b)return;var o=b.classList.contains('open');b.classList.toggle('open',!o);if(c)c.style.transform=o?'':'rotate(180deg)';}
+function setTab(v,btn){document.querySelectorAll('.view').forEach(function(e){e.classList.remove('active');});document.querySelectorAll('.tab').forEach(function(e){e.classList.remove('active');});document.getElementById('view-'+v).classList.add('active');btn.classList.add('active');}
+function setDF(f,btn){domainFilter=f;document.querySelectorAll('.dfilt').forEach(function(e){e.classList.remove('active');});btn.classList.add('active');renderDomains();}
+function setPF(f,btn){document.querySelectorAll('.pfilt').forEach(function(e){e.classList.remove('active');});btn.classList.add('active');renderPrimes(f);}
+function toggleDomain(id){if(domainOpen[id])delete domainOpen[id];else domainOpen[id]=true;renderDomains();}
+function togglePrime(id){if(primeOpen[id])delete primeOpen[id];else primeOpen[id]=true;renderPrimes();}
+function togglePeo(id){if(peoOpen[id])delete peoOpen[id];else peoOpen[id]=true;renderPeos();}
+function toggleComponent(id){if(componentOpen[id])delete componentOpen[id];else componentOpen[id]=true;renderComponents();}
+function toggleJsoc(id){if(jsocOpen[id])delete jsocOpen[id];else jsocOpen[id]=true;renderJsoc();}
+function card(v,t,b){var hc=v?' '+v:'';var tw=(v==='dark')?' white':'';return'<div class="card"><div class="card-hdr'+hc+'"><div class="card-title'+tw+'">'+t+'</div></div><div class="card-body">'+b+'</div></div>';}
+function sb(s){var m={hot:'status-hot',open:'status-open',watch:'status-watch'};var t={hot:'HOT',open:'OPEN',watch:'WATCH'};return'<span class="domain-status '+(m[s]||'status-watch')+'">'+(t[s]||s.toUpperCase())+'</span>';}
+function ob(o){var m={high:'open-high',medium:'open-medium',low:'open-low'};var t={high:'HIGH',medium:'MED',low:'LOW'};return'<span class="peo-open '+(m[o]||'open-medium')+'">'+t[o]+'</span>';}
+function classBadge(c){var m={'TS':'class-ts','S':'class-s','U':'class-u'};var t={'TS':'TS/SCI','S':'SECRET','U':'UNCLASSIFIED'};return'<span class="jsoc-class '+(m[c]||'class-u')+'">'+(t[c]||c)+'</span>';}
+
+function renderDomains(){
+  var el=document.getElementById('domain-list');el.innerHTML='';
+  DOMAINS.forEach(function(d){
+    var open=!!domainOpen[d.id];
+    var tags=d.winners.split(' · ').map(function(w){return'<span class="tag">'+w+'</span>';}).join('');
+    var body='<div class="domain-desc">'+d.desc+'</div>';
+    if(domainFilter==='all'||domainFilter==='budget')body+='<div class="domain-section"><div class="domain-slabel" style="color:var(--blue)">Programs & spending</div><div class="domain-sbody">'+d.spend+'</div></div>';
+    if(domainFilter==='all'||domainFilter==='winners')body+='<div class="domain-section"><div class="domain-slabel" style="color:var(--red)">Contract winners & vendors</div><div>'+tags+'</div></div>';
+    if(domainFilter==='all'||domainFilter==='ws')body+='<div class="ws-box"><div class="ws-label">VC white space</div><div class="ws-text">'+d.ws+'</div></div>';
+    var div=document.createElement('div');div.className='domain-item';
+    div.innerHTML='<div class="domain-header" onclick="toggleDomain(\''+d.id+'\')">'
+      +'<div class="domain-bar" style="background:'+d.color+'"></div>'
+      +'<div class="domain-title">'+d.title+'</div>'
+      +((domainFilter==='all'||domainFilter==='budget')?'<div class="domain-budget">'+d.budget+'</div>':'')
+      +sb(d.status)+'<div class="domain-chev" style="transform:'+(open?'rotate(180deg)':'none')+'">▼</div>'
+      +'</div><div class="domain-body'+(open?' open':'')+'">'+body+'</div>';
+    el.appendChild(div);
+  });
+}
+
+function renderPrimes(filter){
+  var el=document.getElementById('prime-list');el.innerHTML='';
+  var list=(filter&&filter!=='all')?PRIMES.filter(function(p){return p.id===filter;}):PRIMES;
+  list.forEach(function(p){
+    var open=!!primeOpen[p.id];
+    var deals=p.deals.map(function(d){return'<div class="deal-row"><div class="deal-prog">'+d.prog+'</div><div class="deal-domain" style="background:'+d.color+'22;color:'+d.color+';border:1px solid '+d.color+'44">'+d.domain+'</div><div class="deal-value">'+d.val+'</div><div class="deal-desc">'+d.desc+'</div></div>';}).join('');
+    var div=document.createElement('div');div.className='prime-card';
+    div.innerHTML='<div class="prime-header" onclick="togglePrime(\''+p.id+'\')">'
+      +'<div class="prime-logo" style="background:'+p.color+'">'+p.abbr+'</div>'
+      +'<div style="flex:1"><div class="prime-name">'+p.name+'</div><div class="prime-ticker">'+p.ticker+'</div></div>'
+      +'<div class="prime-total" style="background:'+p.color+'18;color:'+p.color+';border:1px solid '+p.color+'33">'+p.totalVal+'</div>'
+      +'<div class="prime-chev" style="transform:'+(open?'rotate(180deg)':'none')+'">▼</div></div>'
+      +'<div class="prime-body'+(open?' open':'')+'"><div class="prime-summary">'+p.summary+'</div>'
+      +'<div class="prime-deals-wrap"><div class="prime-deals-title">Programs & deals</div>'+deals+'</div>'
+      +'<div class="prime-vc-box"><div class="prime-vc-label">VC read</div><div class="prime-vc-text">'+p.vcAngle+'</div></div></div>';
+    el.appendChild(div);
+  });
+}
+
+function renderPeos(){
+  var el=document.getElementById('peo-list');if(!el)return;el.innerHTML='';
+  PEOS.forEach(function(p){
+    var open=!!peoOpen[p.id];
+    var div=document.createElement('div');div.className='peo-card';
+    div.innerHTML='<div class="peo-header" onclick="togglePeo(\''+p.id+'\')">'
+      +ob(p.open)+'<div class="peo-title">'+p.name+'</div>'
+      +'<div class="peo-budget">'+p.budget+'</div>'
+      +'<div class="peo-chev" style="transform:'+(open?'rotate(180deg)':'none')+'">▼</div></div>'
+      +'<div class="peo-body'+(open?' open':'')+'"><div style="font-size:10px;color:var(--text-muted);margin-bottom:8px;font-family:var(--mono)">'+p.lead+'</div>'
+      +'<div style="font-size:11px;color:#444;line-height:1.6;margin-bottom:8px">'+p.desc+'</div>'
+      +'<div class="ws-box"><div class="ws-label">VC angle</div><div class="ws-text">'+p.ws+'</div></div>'
+      +'<div style="margin-top:8px;background:var(--blue-pale);border-radius:5px;padding:7px 10px"><div style="font-size:9px;font-weight:700;color:var(--blue);font-family:var(--mono);letter-spacing:.07em;margin-bottom:3px">Entry points</div><div style="font-size:11px;color:var(--blue)">'+p.entry+'</div></div>'
+      +'</div>';
+    el.appendChild(div);
+  });
+}
+
+function renderComponents(){
+  var el=document.getElementById('component-list');if(!el)return;el.innerHTML='';
+  SOF_COMPONENTS.filter(function(c){return c.id!=='jsoc';}).forEach(function(comp){
+    var open=!!componentOpen[comp.id];
+    var units=comp.units.map(function(u){
+      return'<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid #F0F3F8">'
+        +'<div style="flex:1"><div style="font-size:11px;font-weight:600;color:var(--navy)">'+u.name+'</div>'
+        +'<div style="font-size:11px;color:#555;margin-top:2px;line-height:1.5">'+u.desc+'</div></div>'
+        +classBadge(u.cls)+'</div>';
+    }).join('');
+    var div=document.createElement('div');div.className='on';div.style.marginBottom='8px';
+    div.innerHTML='<div class="on-hdr" onclick="toggleComponent(\''+comp.id+'\')" style="background:'+comp.color+'18">'
+      +'<div class="on-bar" style="background:'+comp.color+'"></div>'
+      +'<div><div class="on-title">'+comp.name+'</div><div class="on-sub">'+comp.tier+'</div></div>'
+      +'<div class="on-chev" style="transform:'+(open?'rotate(180deg)':'none')+'">▼</div></div>'
+      +'<div class="on-body'+(open?' open':'')+'"><div style="font-size:11px;color:#444;line-height:1.6;margin-bottom:10px">'+comp.desc+'</div>'+units+'</div>';
+    el.appendChild(div);
+  });
+}
+
+function renderJsoc(){
+  var el=document.getElementById('jsoc-units');if(!el)return;el.innerHTML='';
+  var jsoc=SOF_COMPONENTS.find(function(c){return c.id==='jsoc';});
+  if(!jsoc)return;
+  jsoc.units.forEach(function(u){
+    var open=!!jsocOpen[u.name];
+    var div=document.createElement('div');div.className='jsoc-unit';
+    div.innerHTML='<div class="jsoc-header" onclick="if(jsocOpen[\''+u.name+'\'])delete jsocOpen[\''+u.name+'\'];else jsocOpen[\''+u.name+'\']=true;renderJsoc()">'
+      +'<div class="jsoc-title">'+u.name+'</div>'+classBadge(u.cls)
+      +'<div class="jsoc-chev" style="transform:'+(open?'rotate(180deg)':'none')+'">▼</div></div>'
+      +'<div class="jsoc-body'+(open?' open':'')+'" style="font-size:11px;color:#444;line-height:1.6">'+u.desc+'</div>';
+    el.appendChild(div);
+  });
+}
+
+function buildPrimeFilters(){
+  var wrap=document.getElementById('prime-filter-wrap');if(!wrap)return;
+  wrap.innerHTML='<button class="pfilt active" onclick="setPF(\'all\',this)">All</button>'
+    +PRIMES.map(function(p){return'<button class="pfilt" onclick="setPF(\''+p.id+'\',this)">'+p.abbr+'</button>';}).join('');
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('app').innerHTML=buildApp();
+  buildPrimeFilters();
+  renderDomains();renderPrimes();renderPeos();renderComponents();renderJsoc();
+});
+
+function buildApp(){
+  return mast()+tabs()+orgV()+primesV()+domainsV()+peoV()+engageV()+componentsV()+jsocV()+glossaryV();
+}
+
+function mast(){
+  return'<div class="masthead"><div><div class="masthead-title">'+META.title+'</div><div class="masthead-sub">'+META.date+' &middot; '+META.label+' &middot; '+META.verified+'</div></div><div class="masthead-badge">ROSC INTERNAL</div></div>'
+    +'<div class="notice"><b>Acquisition note:</b> '+META.notice+'</div>';
+}
+function tabs(){
+  return'<div class="tabs">'
+    +'<button class="tab active" onclick="setTab(\'org\',this)">Full org chart</button>'
+    +'<button class="tab" onclick="setTab(\'primes\',this)">Prime contractors ★</button>'
+    +'<button class="tab" onclick="setTab(\'domains\',this)">Mission domains</button>'
+    +'<button class="tab" onclick="setTab(\'peo\',this)">PEO playbook</button>'
+    +'<button class="tab" onclick="setTab(\'engage\',this)">Engagement &amp; playbook</button>'
+    +'<button class="tab" onclick="setTab(\'components\',this)">SOF components</button>'
+    +'<button class="tab jsoc-tab" onclick="setTab(\'jsoc\',this)">&#9632; JSOC / Classified</button>'
+    +'<button class="tab" onclick="setTab(\'glossary\',this)">Glossary</button>'
+    +'</div>';
+}
+
+function orgChip(t,s,c,b,body){
+  return'<div class="on" style="min-width:148px;max-width:175px;border-color:'+c+';background:'+b+'" onclick="tog(this)">'
+    +'<div class="on-hdr" style="padding:7px 9px;background:'+b+'"><div class="on-bar" style="background:'+c+'"></div>'
+    +'<div><div class="on-title" style="font-size:10px;color:var(--navy)">'+t+'</div><div class="on-sub">'+s+'</div></div>'
+    +'<div class="on-chev">▼</div></div>'
+    +'<div class="on-body"><div class="on-txt" style="font-size:10px;line-height:1.5">'+body+'</div></div></div>';
+}
+
+function orgV(){
+  return'<div id="view-org" class="view active">'
+  +'<div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.6">Complete SOCOM org structure. Click any node to expand. SOCOM is simultaneously a Combatant Command, an acquisition authority, and a force provider — unique in DoD.</div>'
+  +'<div class="alert-blue"><b>SOCOM\'s unique dual role:</b> Unlike other combatant commands (CENTCOM, INDOPACOM) that rely on service acquisition, SOCOM has its own <b>MFP-11 budget ($3.5B+)</b> and can buy its own equipment through PEO-SOF. This means SOF-specific tech companies can sell directly to SOCOM without going through Army, Navy, or Air Force PEOs. SOFWERX is the entry point.</div>'
+  +'<div class="or"><div style="background:#E4E2EC;border:1px solid #C8C8E0;border-radius:7px;padding:8px 18px;text-align:center;min-width:200px"><div style="font-size:11px;font-weight:700;color:var(--navy)">President of the United States</div><div style="font-size:10px;color:var(--text-muted)">Commander in Chief &middot; Donald Trump</div></div></div>'
+  +'<div class="vl"><div></div></div>'
+  +'<div class="or"><div class="on" style="min-width:220px" onclick="tog(this)"><div class="on-hdr"><div class="on-bar" style="background:#555"></div><div><div class="on-title">Secretary of Defense</div><div class="on-sub">Pete Hegseth &middot; Pentagon DC</div></div><div class="on-chev">▼</div></div><div class="on-body"><div class="on-txt" style="font-size:10px">SOCOM is a Unified Combatant Command — it reports directly to SecDef, not through any service secretary. This is why SOCOM can acquire equipment independently of the Army, Navy, and Air Force. SecDef must authorize SOCOM employment of forces.</div></div></div></div>'
+  +'<div class="vl"><div></div></div>'
+  +'<div class="pill"><span>US Special Operations Command (USSOCOM) — MacDill AFB FL</span></div>'
+  +'<div class="or"><div class="on" style="min-width:340px;max-width:520px;border-color:#8B4513;border-width:2px" onclick="tog(this)"><div class="on-hdr" style="background:#F8F4EE"><div class="on-bar" style="background:#8B4513"></div><div><div class="on-title">GEN Bryan Fenton, CDRUSSOCOM</div><div class="on-sub">Commander, US Special Operations Command &middot; MacDill AFB FL &middot; Four-star</div></div><span class="on-badge">MFP-11 ACQUISITION</span><div class="on-chev">▼</div></div><div class="on-body"><div class="on-grid"><div class="on-cell"><div class="on-lbl">Unique authority</div><div class="on-txt">SOCOM has its own MFP-11 (Major Force Program 11) budget — $3.5B+ annually. This is separate from all service budgets. SOCOM can acquire equipment, commission R&D, and field capabilities without service PEO involvement. Fastest acquisition in DoD.</div></div><div class="on-cell"><div class="on-lbl">POC / entry</div><div class="on-txt">SOFWERX: sofwerx.org &middot; info@sofwerx.org<br>SBIR: socom.mil/SBIR<br>Contracting: socom.mil/SB<br>MacDill AFB FL 33621</div></div></div></div></div></div>'
+  +'<div class="vl"><div></div></div>'
+  +'<div class="pill"><span>Two operational subordinate commands — JSOC (classified) + TSOCs (theater)</span></div>'
+  +'<div class="or" style="gap:8px">'
+  +'<div class="on" style="min-width:220px;max-width:280px;border-color:#1A1A1A;border-width:2px" onclick="tog(this)"><div class="on-hdr" style="background:#1A1A2E"><div class="on-bar" style="background:#8B0000"></div><div><div class="on-title" style="color:#D0D0FF">JSOC — Joint Special Operations Command</div><div class="on-sub" style="color:#9090BB">Ft. Bragg NC &middot; Classified &middot; Commands tier-1 units</div></div><div class="on-chev" style="color:#666">▼</div></div><div class="on-body"><div class="on-txt" style="font-size:10px;color:#444">Commands CAG (Delta Force), DEVGRU (SEAL Team 6), ISA, 75th Rangers, 160th SOAR. Not an acquisition authority — requirements flow to SOCOM PEOs and classified program offices. See the JSOC tab for full detail.</div></div></div>'
+  +'<div class="on" style="min-width:220px;max-width:280px" onclick="tog(this)"><div class="on-hdr"><div class="on-bar" style="background:#3A3A6B"></div><div><div class="on-title">6 Theater SOC Commands (TSOCs)</div><div class="on-sub">One per Geographic Combatant Command</div></div><div class="on-chev">▼</div></div><div class="on-body"><div class="on-txt" style="font-size:10px">SOCEUR (Stuttgart) · SOCPAC (Camp Smith HI) · SOCCENT (MacDill FL) · SOCNORTH · SOCSOUTH · SOCAFRICA. TSOCs coordinate SOF employment in each theater. Not acquisition authorities but drive theater-specific requirements to SOCOM PEOs.</div></div></div>'
+  +'</div>'
+  +'<div class="vl"><div></div></div>'
+  +'<div class="pill"><span>PEO-SOF Program Executive Offices — SOCOM\'s own acquisition system (MFP-11)</span></div>'
+  +'<div class="or" style="gap:6px">'
+  +orgChip('PEO-SOF Warrior','~$800M · individual operator kit','#1A5C3A','var(--green-lt)','Individual weapons, night vision, body armor, radios, power, medical. Most commercially open PEO. Rapid fielding authority.')
+  +orgChip('PEO-SOF C4','~$600M · C2, comms, ISR, cyber','#1A3A6B','var(--blue-pale)','All SOF command, control, comms, ISR systems. Primary software/tech PEO. Rolling SOFWERX and OTA programs.')
+  +orgChip('PEO-SOF Aviation & Tech','~$800M · all SOCOM aircraft','#5A3A10','var(--amber-lt)','MH-60M, MH-47G, CV-22, AC-130, OA-1K. Aviation primes dominate. Mission systems software is the opening.')
+  +orgChip('PEO-SOF Maritime','~$300M · SEAL/SWCC systems','#1A2E5A','var(--blue-pale)','SDVs, DCS, maritime craft, combat swimmer. Classified. UUV/autonomous maritime is growing.')
+  +'</div>'
+  +'<div class="vl"><div></div></div>'
+  +'<div class="pill"><span>SOFWERX + JIDA — the two universal VC entry points</span></div>'
+  +'<div class="or" style="gap:8px">'
+  +'<div class="on" style="min-width:200px;max-width:260px;border-color:var(--green-mid);border-width:2px" onclick="tog(this)"><div class="on-hdr" style="background:var(--green-lt)"><div class="on-bar" style="background:var(--green-mid)"></div><div><div class="on-title" style="color:var(--green)">SOFWERX</div><div class="on-sub" style="color:var(--green)">Tampa FL &middot; OTA authority &middot; Universal first call</div></div><span class="on-badge" style="background:var(--green)">START HERE</span><div class="on-chev">▼</div></div><div class="on-body"><div class="on-txt" style="font-size:10px">SOCOM\'s innovation accelerator. Quarterly Pitch Days, Technology Expositions, OTA authority. Has funded Anduril, multiple AI/ML companies, and 500+ emerging tech startups. Equivalent of xTechSearch + NavalX for SOCOM.<br><b>sofwerx.org · info@sofwerx.org</b></div></div></div>'
+  +'<div class="on" style="min-width:200px;max-width:260px;border-color:var(--red-mid);border-width:2px" onclick="tog(this)"><div class="on-hdr" style="background:var(--red-lt)"><div class="on-bar" style="background:var(--red-mid)"></div><div><div class="on-title" style="color:var(--red)">JIDA — Joint Improvised-Threat Defeat Agency</div><div class="on-sub" style="color:var(--red)">Falls Church VA &middot; Rapid acquisition &middot; Weeks not months</div></div><span class="on-badge" style="background:var(--red-mid)">FASTEST $$$</span><div class="on-chev">▼</div></div><div class="on-body"><div class="on-txt" style="font-size:10px">Can award contracts and field equipment in weeks. No FAR. Funded by SECDEF supplemental — bypasses PPBE cycle. Originally counter-IED; now focused on counter-UAS. Fastest path to government revenue for CUAS companies.<br><b>jida.mil · 571-372-0711</b></div></div></div>'
+  +'</div>'
+  +'<div class="vl"><div></div></div>'
+  +'<div class="pill"><span>Service SOF components — provide forces to SOCOM, not SOCOM acquisition authorities</span></div>'
+  +'<div class="or" style="gap:6px">'
+  +orgChip('USASOC','Army SOF · Ft. Bragg NC · ~30,000','#1A3A6B','var(--blue-pale)','Green Berets (SF Groups), Rangers (JSOC-commanded), 160th SOAR (JSOC-commanded). PSYOP and CA are USACAPOC/FORSCOM — task-organized to SOCOM, not organic.')
+  +orgChip('NAVSPECWARCOM','Navy SEALs · Coronado CA · ~10,000','#1A2E5A','#E8EEF8','SEAL Teams 1-10, DEVGRU (via JSOC), SWCC. Primary maritime SOF component.')
+  +orgChip('AFSOC','Air Force SOF · Hurlburt FL · ~15,000','#1A3A6B','var(--blue-pale)','AC-130, MC-130, CV-22, OA-1K, MQ-9. CCT, Pararescue, SOWT.')
+  +orgChip('MARSOC','Marine Raiders · Camp Lejeune · ~3,000','#5A1A1A','#FDF0F0','Marine Raider Teams (MRT). Direct action, special reconnaissance, FID. Smallest SOF component.')
+  +'</div>'
+  +'</div>';
+}
+
+function primesV(){return'<div id="view-primes" class="view"><div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.6;background:#fff;border:1px solid var(--gray-border);border-radius:7px;padding:10px 14px">Key SOCOM prime contractors and their specific programs. SOCOM buys less in dollar terms than Army/Navy/Air Force but sets the technology direction — what SOCOM fields today, the conventional military fields in 5 years.</div><div class="prime-filters" id="prime-filter-wrap"></div><div id="prime-list"></div></div>';}
+
+function domainsV(){return'<div id="view-domains" class="view"><div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.6">Nine SOF mission domains with VC white space analysis. SOF buys in smaller quantities than conventional forces but with much less bureaucracy and much higher performance requirements.</div><div class="domain-filters"><button class="dfilt active" onclick="setDF(\'all\',this)">All</button><button class="dfilt" onclick="setDF(\'budget\',this)">Programs</button><button class="dfilt" onclick="setDF(\'winners\',this)">Winners</button><button class="dfilt" onclick="setDF(\'ws\',this)">White space</button></div><div id="domain-list"></div></div>';}
+
+function peoV(){
+  return'<div id="view-peo" class="view">'
+  +'<div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.6">SOCOM\'s Program Executive Offices under MFP-11. Unlike service PEOs, these report to CDRUSSOCOM directly — not to ASA(ALT) or ASN(RDA). Can acquire independently of all service systems.</div>'
+  +'<div class="alert-green"><b>SOFWERX is the universal first call.</b> Every company without existing SOF relationships should engage SOFWERX before any PEO. SOFWERX has direct connections to all PEO-SOF offices, runs quarterly events by technology area, and has OTA authority to fund early-stage engagements. Equivalent of xTechSearch (Army) + NavalX (Navy) + SpaceWERX (Space Force) in a single organization.</div>'
+  +'<div id="peo-list"></div>'
+  +'</div>';
+}
+
+function engageV(){
+  var names=KEY_NAMES.map(function(n){return'<div class="name-card"><div class="name-title">'+n.name+'</div><div class="name-role">'+n.role+'</div></div>';}).join('');
+  var routes=ROUTES.map(function(r){return'<tr><td>'+r.what+'</td><td>'+r.org+'</td><td>'+r.entry+'</td></tr>';}).join('');
+  return'<div id="view-engage" class="view">'
+  +'<div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.6">SOCOM is the fastest-moving acquisition environment in DoD. A SOFWERX engagement can become an OTA contract in weeks. The commercial opportunity is in technology that conventional forces don\'t buy because it\'s too expensive per unit — SOF buys small quantities at premium prices.</div>'
+  +'<div class="engage-grid">'
+  +'<div><div class="section-title">Channels — ranked by speed and VC-friendliness</div>'
+  +card('green','1. JIDA — fastest money in DoD','jida.mil · 571-372-0711 · Can award counter-UAS contracts and field equipment in <b>weeks</b>. No FAR. Funded by SECDEF supplemental. If you build counter-UAS tech, call JIDA before any other organization.')
+  +card('green','2. SOFWERX — start here for everything else','sofwerx.org · info@sofwerx.org · Quarterly Pitch Days. Technology Expositions. OTA authority. Direct connections to all PEO-SOF offices. 500+ companies funded since 2016. The universal SOF first call.')
+  +card('blue','3. SOCOM SBIR','socom.mil/SBIR · Phase I $250K, Phase II $1.7M. SOCOM publishes its own SBIR topics independent of service SBIRs. Topics aligned to active SOF capability gaps. Phase III → direct to SOCOM production.')
+  +card('blue','4. SOCOM OTA','socom.mil/SB · SOCOM has direct OTA authority through PEO-SOF contracting. Bypasses FAR. Multiple active OTA vehicles. Fastest after JIDA.')
+  +card('','5. PEO-SOF Warrior (individual kit)','Ft. Bragg NC · Annual industry day. Rapid fielding authority — equipment can be fielded in months. Best for wearables, power systems, night vision, CUAS, medical.')
+  +card('','6. PEO-SOF C4 (software/comms/ISR)','MacDill AFB FL · Best for software, comms, autonomous systems, ISR. Active SOFWERX engagement programs. Rolling OTA solicitations.')
+  +card('','7. JSOC direct (cleared companies only)','TS/SCI required. No public entry path. JSOC requirements flow through classified program offices. Engagement requires existing cleared relationships or SOFWERX pathway.')
+  +'</div>'
+  +'<div><div class="section-title">Sequence — the Rosc SOF playbook</div>'
+  +card('','&#9889; Step 1 — JIDA for CUAS, SOFWERX for everything else','JIDA if you build counter-UAS. SOFWERX if you build anything else. These are the two universal first calls before engaging any PEO. Same principle as xTechSearch + AAL for Army.')
+  +card('green','&#128273; Step 2 — Get into the SOFWERX portfolio','Submit for a SOFWERX Pitch Day or Technology Exposition in your domain. Getting on SOFWERX\'s radar routes you to the right PEO-SOF office without cold-calling. sofwerx.org — check the events calendar.')
+  +card('','&#128176; Step 3 — SOCOM SBIR Phase II','SOCOM SBIR Phase II + OTA = the fastest path from prototype to production in DoD. SOCOM publishes its own topics. A SOCOM Phase II creates a direct production pathway.')
+  +card('','&#129309; Step 4 — Understand the quantity reality','SOF buys small quantities at premium prices. A winning SOCOM contract might be 500 units at $50K each ($25M) vs. Army at 50,000 units at $5K each ($250M). SOF is the validation customer, not the scale customer — use SOCOM wins to get conventional service contracts.')
+  +card('','&#128683; Step 5 — Know what won\'t commercialize','SOCOM will NOT seek commercial solutions for: classified JSOC mission systems, SIGINT collection methods, nuclear/strategic weapons, classified HUMINT support. Sweet spots: CUAS (man-portable), autonomous UAS, secure comms, power systems, ISR software, operator wearables.')
+  +'</div></div>'
+  +'<div class="section-title" style="margin-top:4px">Key names &amp; organizations</div>'
+  +'<div class="two-col">'+names+'</div>'
+  +'<div class="section-title" style="margin-top:14px">Founder-to-PEO routing guide</div>'
+  +'<div style="border:1px solid var(--gray-border);border-radius:7px;overflow:hidden"><table class="route-table"><thead><tr><th>What you\'re building</th><th>Primary org</th><th>Acquisition entry</th></tr></thead><tbody>'+routes+'</tbody></table></div>'
+  +'</div>';
+}
+
+function componentsV(){
+  return'<div id="view-components" class="view">'
+  +'<div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.6">The six SOF components provide forces to SOCOM. They are not acquisition authorities — equipment is bought through SOCOM PEO-SOF or service PEOs. But their operational requirements drive SOCOM acquisition priorities.</div>'
+  +'<div class="alert-amber"><b>How components relate to acquisition:</b> Green Berets tell PEO-SOF Warrior they need better night vision → PEO-SOF Warrior buys it. SEALs tell PEO-SOF MSS they need a better underwater vehicle → PEO-SOF MSS buys it. The component commander\'s operational feedback is how SOCOM requirements get set — similar to how CFTs work in Army Futures Command.</div>'
+  +'<div id="component-list"></div>'
+  +'</div>';
+}
+
+function jsocV(){
+  return'<div id="view-jsoc" class="view">'
+  +'<div class="jsoc-warning">'
+  +'<b style="color:#FF6666">&#9632; CLASSIFICATION NOTE</b><br><br>'
+  +'This tab covers JSOC and tier-1 units at the unclassified level only. Organizational existence, general mission, and publicly acknowledged facts are included. No classified programs, tactics, techniques, procedures, ongoing operations, personnel names, or SIGINT/HUMINT collection methods are discussed. All information here is derived from publicly available sources (Congressional testimony, SOCOM budget documents, published DoD reports, and journalistic accounts).'
+  +'<br><br>For VC purposes: JSOC units are <b>not direct acquisition authorities</b>. Technology requirements from JSOC flow through classified program offices within SOCOM PEO-SOF and the Defense Advanced Research Projects Agency (DARPA). Commercial companies cannot engage JSOC directly without existing classified relationships and appropriate clearances.'
+  +'</div>'
+  +'<div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.6">JSOC commands the most capable special operations units in the US military. It operates as a separate command under SOCOM. Unit existence and general missions are publicly acknowledged. Click any unit to expand.</div>'
+  +'<div id="jsoc-units"></div>'
+  +'<div style="margin-top:16px">'
+  +'<div class="section-title">JSOC — VC relevance and commercial entry</div>'
+  +card('dark','How JSOC technology requirements become commercial opportunities',
+    '<span style="color:#D0D0FF">JSOC sets the leading edge of SOF technology requirements. The path from JSOC need to commercial product typically looks like this:</span><br><br>'
+    +'<b style="color:#D0D0FF">1. JSOC identifies a gap</b> <span style="color:#B0B0D0">in an operation — e.g., commercial drones are defeating their operations in Syria/Iraq</span><br>'
+    +'<b style="color:#D0D0FF">2. JSOC requirements flow to SOCOM</b> <span style="color:#B0B0D0">through classified program offices within PEO-SOF C4 or PEO-SOF Warrior</span><br>'
+    +'<b style="color:#D0D0FF">3. SOCOM issues a classified RFP</b> <span style="color:#B0B0D0">or approaches known cleared companies through DARPA or classified acquisition channels</span><br>'
+    +'<b style="color:#D0D0FF">4. 2-5 years later</b><span style="color:#B0B0D0">, the unclassified version appears in SOFWERX programs or open SOCOM SBIR topics</span><br>'
+    +'<b style="color:#D0D0FF">5. 5-10 years later</b><span style="color:#B0B0D0">, the capability reaches conventional Army/Navy/Air Force through normal service acquisition</span><br><br>'
+    +'<span style="color:#93B8D9"><b>The VC signal:</b> SOFWERX topics and SOCOM SBIR topics are a 2-5 year lagging indicator of what JSOC needed operationally. If SOCOM is running a SOFWERX challenge on man-portable counter-UAS, JSOC encountered the problem 2-3 years ago in the field.</span>')
+  +card('dark','The Ranger Regiment — JSOC\'s scale buyer',
+    '<span style="color:#D0D0FF">The 75th Ranger Regiment (~3,500 Rangers) is JSOC\'s most commercially relevant unit for technology companies. Unlike CAG and DEVGRU (which are classified and buy through classified channels), the Rangers operate at scale and buy technology through more accessible channels:</span><br><br>'
+    +'<span style="color:#B0B0D0">· Rangers buy commercial off-the-shelf equipment faster than any other Army unit<br>'
+    +'· 75th Ranger Regiment Regimental Special Troops Battalion (RSTB) evaluates new technology<br>'
+    +'· SOFWERX regularly runs technology evaluations with Ranger units at Fort Bragg<br>'
+    +'· Getting Ranger Regiment endorsement is the fastest path to broader SOCOM adoption<br>'
+    +'· Ranger Regiment has fielded commercial products from small companies within 90 days of first contact</span>')
+  +'</div>'
+  +'</div>';
+}
+
+function glossaryV(){
+  var terms=[
+    {t:'SOCOM / USSOCOM',d:'US Special Operations Command. Unified Combatant Command headquartered at MacDill AFB FL. Commands all US SOF. Has its own acquisition budget (MFP-11, $3.5B+) independent of service budgets. Reports directly to SecDef.'},
+    {t:'MFP-11',d:'Major Force Program 11 — SOCOM\'s dedicated budget line. ~$3.5B+ annually. This is separate from Army, Navy, and Air Force budgets and gives SOCOM independent acquisition authority. Funded since 1987 when SOCOM was established.'},
+    {t:'SOFWERX',d:'SOCOM\'s innovation accelerator. Tampa FL. OTA authority. Quarterly Pitch Days and Technology Expositions. Universal first call for companies without SOF relationships. sofwerx.org · info@sofwerx.org'},
+    {t:'JIDA',d:'Joint Improvised-Threat Defeat Agency. Falls Church VA. Can award counter-UAS and counter-IED contracts and field equipment in weeks. No FAR. Funded by SECDEF supplemental. Fastest acquisition in DoD. jida.mil'},
+    {t:'PEO-SOF',d:'Program Executive Office for Special Operations Forces. SOCOM\'s own acquisition offices: PEO-SOF Warrior (individual kit), PEO-SOF C4 (comms/ISR/cyber), PEO-SOF Aviation & Technology, PEO-SOF Maritime & Undersea Systems. Report to CDRUSSOCOM.'},
+    {t:'JSOC',d:'Joint Special Operations Command. Fort Bragg NC. Commands tier-1 SOF units: 1st SFOD-Delta (CAG), DEVGRU, ISA, 75th Ranger Regiment, 160th SOAR, 24th STS. Not an acquisition authority — requirements flow through SOCOM PEO-SOF classified channels.'},
+    {t:'TSOC',d:'Theater Special Operations Command. Six TSOCs (SOCEUR, SOCPAC, SOCCENT, SOCNORTH, SOCSOUTH, SOCAFRICA) coordinate SOF employment in each Geographic Combatant Command. Not acquisition authorities.'},
+    {t:'USASOC',d:'US Army Special Operations Command. Fort Bragg NC. Commands Army SOF: Green Berets (Special Forces Groups), SWCS (schoolhouse). Rangers (75th) and 160th SOAR are USASOC-organized but JSOC-commanded. PSYOP and Civil Affairs are USACAPOC/FORSCOM — task-organized to SOCOM but not organic to USASOC. ~30,000 personnel total.'},
+    {t:'NAVSPECWARCOM',d:'Naval Special Warfare Command. Coronado CA. Commands all Navy SEALs (Teams 1-10) and SWCC. ~10,000 personnel. DEVGRU (Team Six) is JSOC-commanded but NSW-organized.'},
+    {t:'AFSOC',d:'Air Force Special Operations Command. Hurlburt Field FL. All SOCOM fixed-wing aircraft (AC-130, MC-130, CV-22, OA-1K) and personnel (CCT, Pararescue, SOWT). ~15,000 personnel.'},
+    {t:'MARSOC',d:'Marine Corps Forces Special Operations Command. Camp Lejeune NC. Marine Raiders. Marine Raider Teams (MRTs) conduct DA, SR, FID. ~3,000 personnel. Smallest SOF component.'},
+    {t:'160th SOAR / Night Stalkers',d:'Special Operations Aviation Regiment. Fort Bragg NC. Flies MH-60M Black Hawk and MH-47G Chinook for JSOC operations. "Death waits in the dark." Most demanding aviation standards in the US military.'},
+    {t:'ODA / ODB / ODA-A',d:'Operational Detachment Alpha (the 12-man Green Beret team) / Bravo (company HQ) / etc. The basic unit of Army Special Forces. Each ODA is language-qualified and regionally focused.'},
+    {t:'Direct Action (DA)',d:'Short-duration strike or raid operation — the offensive action. Raids, ambushes, sniper operations. JSOC specializes in DA against high-value targets.'},
+    {t:'Special Reconnaissance (SR)',d:'Reconnaissance and surveillance in denied or hostile territory. Often precedes DA operations. Requires long-range movement and advanced concealment.'},
+    {t:'Foreign Internal Defense (FID)',d:'Training and advising partner nation security forces. Green Berets\' primary mission. 12 ODA members training up to 12 partner force soldiers.'},
+    {t:'Unconventional Warfare (UW)',d:'Operating with and through irregular forces. The original SOF mission. Supporting resistance movements against occupying or hostile governments.'},
+    {t:'D3I',d:'Denied, Degraded, and Intermittent communications environment. The standard assumption for all SOF planning. All SOF technology must be assumed to operate without reliable connectivity.'},
+    {t:'MFP-11 vs. service budgets',d:'Service acquisition (Army PEOs, NAVAIR, etc.) buys for the conventional force at scale — millions of units. MFP-11 buys for SOF — hundreds of units at premium prices. SOF validation = conventional force pipeline within 5 years.'},
+    {t:'SOFWERX vs. JIDA',d:'SOFWERX is for all SOF technology domains, early-stage engagement, longer timelines (months). JIDA is for counter-UAS/counter-IED, urgent operational need, shortest timelines (weeks). Start with JIDA for CUAS; start with SOFWERX for everything else.'},
+  ];
+  return'<div id="view-glossary" class="view">'
+    +'<div class="gloss-section">Command structure</div>'
+    +terms.slice(0,7).map(function(t){return card('',''+t.t,t.d);}).join('')
+    +'<div class="gloss-section">SOF components & units</div>'
+    +terms.slice(7,12).map(function(t){return card('',''+t.t,t.d);}).join('')
+    +'<div class="gloss-section">Mission types</div>'
+    +terms.slice(12,17).map(function(t){return card('',''+t.t,t.d);}).join('')
+    +'<div class="gloss-section">Acquisition & VC terms</div>'
+    +terms.slice(17).map(function(t){return card('',''+t.t,t.d);}).join('')
+    +'</div>';
+}
+</script>
+</body>
+</html>
