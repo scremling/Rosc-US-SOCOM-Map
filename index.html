@@ -21,6 +21,12 @@
 }
 body{font-family:var(--font);background:#EEEEF2;color:var(--text);font-size:13px;min-height:100vh}
 .wrap{max-width:960px;margin:0 auto;padding:16px 14px}
+#pw-gate{position:fixed;inset:0;background:#1A1A2E;z-index:9999;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans',sans-serif}
+#pw-box{background:#fff;border-radius:10px;padding:32px 36px;width:280px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#pw-box h3{font-size:14px;color:#1A1A2E;margin-bottom:14px}
+#pw-input{width:100%;padding:9px 11px;border:1px solid #DDE3EC;border-radius:5px;font-size:13px;margin-bottom:10px;font-family:'IBM Plex Sans',sans-serif;box-sizing:border-box}
+#pw-btn{width:100%;padding:9px;background:#8B4513;color:#fff;border:none;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer}
+#pw-err{font-size:11px;color:#7C1A2E;margin-top:8px;display:none}
 .masthead{background:var(--navy);color:#fff;padding:14px 18px;border-radius:8px;margin-bottom:14px;display:flex;align-items:flex-start;gap:14px;border-left:4px solid #8B4513}
 .masthead-badge{background:#8B4513;color:#fff;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.1em;padding:3px 8px;border-radius:3px;white-space:nowrap;margin-top:2px}
 .masthead-title{font-size:16px;font-weight:700;letter-spacing:.01em;margin-bottom:3px}
@@ -163,6 +169,33 @@ body{font-family:var(--font);background:#EEEEF2;color:var(--text);font-size:13px
 </style>
 </head>
 <body>
+<div id="pw-gate">
+  <div id="pw-box">
+    <h3>ROSC INTERNAL — enter password</h3>
+    <input type="password" id="pw-input" autofocus>
+    <button id="pw-btn" onclick="checkPw()">Unlock</button>
+    <div id="pw-err">Incorrect password.</div>
+  </div>
+</div>
+<script>
+const PW_HASH = "23b98abdf1310d80822c64582fc0dc089828a12af0d950c3ba9649d57e7e918e";
+async function sha256(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function checkPw(){
+  const val = document.getElementById('pw-input').value;
+  const hash = await sha256(val);
+  if(hash === PW_HASH){
+    document.getElementById('pw-gate').remove();
+    sessionStorage.setItem('rosc_unlocked','1');
+  } else {
+    document.getElementById('pw-err').style.display='block';
+  }
+}
+document.getElementById('pw-input').addEventListener('keydown', function(e){ if(e.key==='Enter') checkPw(); });
+if(sessionStorage.getItem('rosc_unlocked')==='1'){ document.getElementById('pw-gate').remove(); }
+</script>
 <div class="wrap" id="app"></div>
 <script>
 const META={title:"US Special Operations Command (SOCOM) — VC Landscape Map",date:"June 2026",label:"For internal Rosc use",verified:"Personnel verified June 2026 — verify before outreach. SOCOM acquisition moves faster than any other command.",notice:"SOCOM is simultaneously a Geographic Combatant Command (GCC) peer, an acquisition authority ($3.5B MFP-11 budget), and a force provider to theater Special Operations Commands (TSOCs). Unlike other services, SOCOM can acquire its own equipment independent of the service acquisition systems — PEO-SOF and the SOFWERX innovation pipeline bypass Army, Navy, and Air Force PEOs entirely."};
